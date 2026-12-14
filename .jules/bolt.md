@@ -1,0 +1,3 @@
+## 2025-05-10 - Monte Carlo Simulation Loop & Memoization
+**Learning:** In client-side stochastic simulations (such as the 10,000-iteration Monte Carlo engine), calculating mathematical invariants like `Math.exp(-lambda)` inside inner sampler functions causes tens of thousands of redundant transcendental function evaluations on the main thread. Additionally, compute-heavy simulation cards rendered in parent views with active local state (e.g. copying text, toggling detail sections) will re-run or re-render needlessly unless guarded by `React.memo`.
+**Action:** Always hoist mathematical invariants (e.g. Knuth Poisson thresholds $L = \exp(-\lambda)$) outside hot stochastic loops, pair Box-Muller normal transforms, and guard simulation components with `React.memo`.

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PredicmasterA – Analyse Sportive Quantitative Totals O/U</title>
+    <meta
+      name="description"
+      content="Analysez vos matchs (Football, Hockey, Basket, Tennis, Handball, Rugby) avec PredicmasterA : stats vérifiées, probabilités Over/Under et Value Bets."
+    />
+    <meta
+      name="keywords"
+      content="analyse sportive quantitative, pronostics totals over under, value bets, football, basketball, hockey, handball, rugby, tennis, edge no-vig, kelly, PredicmasterA"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0D0F12" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="canonical" id="canonical-link" href="https://predictmaster-a.vercel.app/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="PredicmasterA" />
+    <meta property="og:url" id="og-url" content="https://predictmaster-a.vercel.app/" />
+    <meta property="og:title" content="PredicmasterA – Analyse Sportive Quantitative Totals O/U" />
+    <meta
+      property="og:description"
+      content="Analysez vos matchs (Football, Hockey, Basket, Tennis, Handball, Rugby) avec PredicmasterA : stats vérifiées, probabilités Over/Under et Value Bets."
+    />
+    <meta property="og:image" content="https://predictmaster-a.vercel.app/icon.svg" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PredicmasterA – Analyse Sportive Quantitative Totals O/U" />
+    <meta
+      name="twitter:description"
+      content="Analysez vos matchs (Football, Hockey, Basket, Tennis, Handball, Rugby) avec PredicmasterA : stats vérifiées, probabilités Over/Under et Value Bets."
+    />
+    <meta name="twitter:image" content="https://predictmaster-a.vercel.app/icon.svg" />
+
+    <!-- Dynamic Canonical & OpenGraph URL Resolution -->
+    <script>
+      (function () {
+        var currentUrl = window.location.origin + window.location.pathname;
+        var canonical = document.getElementById('canonical-link');
+        var ogUrl = document.getElementById('og-url');
+        if (canonical) canonical.setAttribute('href', currentUrl);
+        if (ogUrl) ogUrl.setAttribute('content', currentUrl);
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data (WebApplication + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PredicmasterA",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "All",
+            "inLanguage": "fr",
+            "description": "Plateforme d'analyse sportive quantitative Totals Over/Under sur 6 sports avec collecte de données vérifiées, modélisation probabiliste déterministe, détection d'Edge No-Vig et gestion de bankroll Kelly.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Quels sports et marchés sont analysés par PredicmasterA ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "PredicmasterA analyse exclusivement les marchés Totals Over/Under (communs et individuels, temps réglementaire et par période/mi-temps) sur le Football, le Hockey sur glace, le Basketball, le Handball, le Rugby et le Tennis."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment sont calculées les probabilités et la valeur (Edge No-Vig) ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Les données officielles vérifiées (10 derniers matchs consécutifs, 6 derniers matchs domicile/extérieur ou surface, H2H et cotes appariées) alimentent un moteur mathématique déterministe local (FCD/Convolution, Binomiale Négative, Normale et critère de Kelly fractionnaire)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script>
+      // Suppress benign iframe WebSocket / HMR rejections
+      (function() {
+        var origConsoleError = console.error;
+        console.error = function() {
+          var msg = arguments[0] ? String(arguments[0]) : '';
+          if (msg.indexOf('WebSocket') !== -1 || msg.indexOf('closed without opened') !== -1) {
+            return;
+          }
+          origConsoleError.apply(console, arguments);
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+          var str = (event && event.reason) ? (event.reason.message || String(event.reason)) : '';
+          if (str.indexOf('WebSocket') !== -1 || str.indexOf('createWebSocketModuleRunnerTransport') !== -1 || str.indexOf('closed without opened') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('error', function(event) {
+          var str = (event && event.message) ? event.message : '';
+          if (str.indexOf('WebSocket') !== -1 || str.indexOf('createWebSocketModuleRunnerTransport') !== -1 || str.indexOf('closed without opened') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
